@@ -1,0 +1,331 @@
+/* CSS变量定义 */
+:root {
+    --bg-image: url('http://cdn-hsyq-static.shanhutech.cn/bizhi/staticwp/202509/b1bc6d285a3dbabe441b759b8348eddb--855247711.jpg');
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --card-bg: rgba(255, 255, 255, 0.1);
+    --card-hover-bg: rgba(255, 255, 255, 0.15);
+    --shadow-color: rgba(0, 0, 0, 0.3);
+    --border-radius: 16px;
+    --transition-speed: 0.3s;
+}
+
+/* 基础样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-image: var(--bg-image);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* 容器 */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 时间显示区域 */
+.time-section {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.time-display {
+    display: inline-block;
+}
+
+.current-time {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -2px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.current-date {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* 搜索区域 */
+.search-section {
+    margin-bottom: 40px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.search-container {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.search-container i {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+}
+
+#searchInput {
+    width: 100%;
+    padding: 18px 20px 18px 50px;
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-family: inherit;
+    backdrop-filter: blur(20px);
+    transition: all var(--transition-speed) ease;
+    box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+#searchInput:focus {
+    outline: none;
+    background: var(--card-hover-bg);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 30px var(--shadow-color);
+}
+
+#searchInput::placeholder {
+    color: var(--text-secondary);
+}
+
+/* 书签区域 */
+.bookmarks-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+/* 分类卡片 */
+.category-card {
+    animation: scaleIn 0.5s ease-out;
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.category-icon {
+    font-size: 1.5rem;
+    margin-right: 15px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+}
+
+.category-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+/* 书签列表 */
+.bookmarks-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+.bookmark-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 15px 10px;
+    backdrop-filter: blur(20px);
+    background: var(--card-bg);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--text-primary);
+    transition: all var(--transition-speed) ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px var(--shadow-color);
+}
+
+.bookmark-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1));
+    opacity: 0;
+    transition: opacity var(--transition-speed) ease;
+}
+
+.bookmark-item:hover::before {
+    opacity: 1;
+}
+
+.bookmark-item:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: var(--card-hover-bg);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 30px var(--shadow-color), 0 0 20px rgba(255, 182, 193, 0.6), 0 0 40px rgba(255, 182, 193, 0.3);
+}
+
+.bookmark-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+    transition: transform var(--transition-speed) ease, filter var(--transition-speed) ease;
+}
+
+.bookmark-item:hover .bookmark-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 8px rgba(255, 182, 193, 0.8)) drop-shadow(0 0 16px rgba(255, 182, 193, 0.4));
+}
+
+.bookmark-name {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+/* 无搜索结果提示 */
+.no-results {
+    text-align: center;
+    padding: 60px 20px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.no-results i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    opacity: 0.6;
+}
+
+.no-results p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+}
+
+/* 动画 */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .current-time {
+        font-size: 3rem;
+    }
+    
+    .current-date {
+        font-size: 1rem;
+    }
+    
+    .time-display {
+        padding: 20px;
+    }
+    
+    .bookmarks-section {
+        gap: 30px;
+    }
+    
+    .bookmarks-list {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 12px;
+    }
+    
+    .bookmark-item {
+        padding: 12px 8px;
+    }
+    
+    .bookmark-icon {
+        font-size: 1.5rem;
+    }
+    
+    .bookmark-name {
+        font-size: 0.85rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .current-time {
+        font-size: 2.5rem;
+    }
+    
+    .bookmarks-list {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+    }
+    
+    .category-header {
+        margin-bottom: 15px;
+    }
+}
